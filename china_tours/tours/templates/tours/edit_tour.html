@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<form method="post" action="" enctype="multipart/form-data" class="row py-lg-5">
+    {% csrf_token %}
+
+
+    <div class="col-md-6">
+        <div class="col-md-10">
+            <label for="{{form.name.id_for_label}}"  class="form-label"><b>Название тура</b>
+                {{form.name}}
+            </label>
+        </div>
+
+        <div class="col-md-10">
+            <label for="{{form.description.id_for_label}}" class="form-label"><b>Описание</b>
+                {{form.description}}
+            </label>
+        </div>
+
+        <div class="col-md-3">
+            <label for="{{form.date.id_for_label}}" class="form-label"><b>Дата</b>
+
+            </label>
+            <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-calendar"></i>
+                    </span>
+                {{form.date}}
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label for="{{form.location.id_for_label}}" class="form-label"><b>Локация</b>
+                {{form.location}}
+            </label>
+        </div>
+
+        <div class="col-md-3">
+            <label for="{{form.price.id_for_label}}" class="form-label"><b>Цена</b>
+                {{form.price}}
+            </label>
+        </div>
+
+
+        <br>
+        <div class="col-md-12">
+            <button type="submit" class="btn btn-warning">Редактировать</button>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="cart-block-edit">
+            <img src="{{tour.image_path.url}}" alt="">
+        </div>
+        <br>
+        {{form.image_path}}
+
+
+        <br>
+
+    </div>
+
+</form>
+
+{% endblock %}

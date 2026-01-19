@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+    <form class="row py-lg-5">
+        <div class="col-md-6">
+            <div class="cart-block-sign-up">
+                <img src="{{tour.image_path.url}}" alt="">
+              </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <div class="cart-block-sign-up">
+                <h1><b>{{tour.name}}</b></h1>
+                <h4><b>Цена: {{tour.price}} руб.</b></h4>
+                <h4><b>Дата: {{tour.date}}</b></h4>
+                <p>{{tour.description}}</p>
+                <br>
+            <a href="{% url 'tour_sign_up' tour.id  %}"><button type="button" class="btn btn-success ">Записаться</button></a>
+
+            </div>
+
+
+        </div>
+
+    </form>
+
+{% endblock %}
